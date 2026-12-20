@@ -1,0 +1,26 @@
+name: Give ★ Member role
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may run it a little late)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+concurrency:
+  group: member-role
+  cancel-in-progress: false
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Give role to new members
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          GROUP_ID: "646687884"
+          ROLE_NAME: "★ Member"
+        run: python assign_role.py
